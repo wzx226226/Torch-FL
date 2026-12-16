@@ -4469,6 +4469,14 @@ def build_boxing_variants(conf_dir: Path, built: dict) -> dict:
         if platform in BOXING_VARIANT_FLAGGEMS_ROUTE_PLATFORMS:
             measured = SOFT_LOWP_FLAGGEMS_MEASURED.get(platform, set())
             routes.update({op: "flaggems" for op in measured if op in routes})
+        if platform == "metax":
+            # Match the Hygon R9 dispatch split for model view and GEMM ops.
+            for op in ("_unsafe_view", "alias", "transpose.int", "unsqueeze"):
+                if op in routes:
+                    routes[op] = BOXING_FALLBACK
+            for op in ("mm", "bmm", "sum.dim_IntList"):
+                if op in routes:
+                    routes[op] = "flaggems"
         out[platform] = (
             render(
                 platform,
