@@ -1373,6 +1373,12 @@ def gen_flaggems_python_kernel(
                 f"  return at::native::flagos::{target}({', '.join(n for _, n in args)});\n"
                 "#endif\n"
             )
+        if op == "alias":
+            prelude += (
+                "#if defined(FLAGOS_ACCEL_METAX)\n"
+                "  return at::native::flagos::alias(self);\n"
+                "#endif\n"
+            )
         if op == "add.Tensor":
             prelude += (
                 "#if defined(USE_DCU)\n"

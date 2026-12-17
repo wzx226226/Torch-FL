@@ -747,6 +747,9 @@ at::Tensor AffineGridGeneratorKernelPython(const at::Tensor & theta, at::IntArra
 
 static TypedSourceSlot AliasFnSource("aten::alias", "flag_gems.alias", "58fa63fbc838c8c81a98722faa88edc47d704b7a0e034baa2d5a989904d2f264", "{\"abi\": \"58fa63fbc838c8c81a98722faa88edc47d704b7a0e034baa2d5a989904d2f264\", \"arguments\": [{\"keyword\": null, \"type\": \"at::Tensor\"}], \"host\": \"flag_gems.alias\", \"op\": \"aten::alias\", \"outputs\": 1, \"result_type\": \"at::Tensor\"}");
 at::Tensor AliasKernelPython(const at::Tensor & self) {
+#if defined(FLAGOS_ACCEL_METAX)
+  return at::native::flagos::alias(self);
+#endif
   auto result = AliasFnSource.Call<at::Tensor>([&]() { return CallPythonOp_Generic("flag_gems.alias", {self}); }, static_cast<const at::Tensor&>(self));
   UnboxToFlagos(result);
   return result;
