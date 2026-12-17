@@ -1368,8 +1368,11 @@ def gen_flaggems_python_kernel(
     def finish(body, prelude=""):
         if op in FLAGGEMS_HCU_METADATA_ADAPTERS:
             target = FLAGGEMS_HCU_METADATA_ADAPTERS[op]
+            condition = "defined(USE_DCU) && !defined(FLAGOS_BOXING_BUILD)"
+            if op == "transpose.int":
+                condition = f"({condition}) || defined(FLAGOS_ACCEL_METAX)"
             prelude += (
-                "#if defined(USE_DCU) && !defined(FLAGOS_BOXING_BUILD)\n"
+                f"#if {condition}\n"
                 f"  return at::native::flagos::{target}({', '.join(n for _, n in args)});\n"
                 "#endif\n"
             )
