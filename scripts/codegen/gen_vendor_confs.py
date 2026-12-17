@@ -4469,6 +4469,8 @@ def build_boxing_variants(conf_dir: Path, built: dict) -> dict:
         if platform in BOXING_VARIANT_FLAGGEMS_ROUTE_PLATFORMS:
             measured = SOFT_LOWP_FLAGGEMS_MEASURED.get(platform, set())
             routes.update({op: "flaggems" for op in measured if op in routes})
+        if platform == "metax" and "transpose.int" in routes:
+            routes["transpose.int"] = BOXING_FALLBACK
         out[platform] = (
             render(
                 platform,
